@@ -270,8 +270,35 @@ const SetBudget = ({ isOpen, onClose, onSetBudget }) => {
   };
 
   const handleCopyLastMonth = async () => {
-    // This would be handled by the parent component
-    alert('Copy last month feature would be implemented here');
+    // Months are stored as UTC YYYY-MM, the same way handleSubmit writes them.
+    const now = new Date();
+    const lastMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1))
+      .toISOString()
+      .slice(0, 7);
+
+    setLoading(true);
+    setError('');
+    try {
+      const { data } = await api.get(`/api/budget/${lastMonth}`);
+      const { totalBudget, categories } = data.budget;
+      setFormData({
+        totalBudget,
+        categories: categories.map((cat) => ({
+          name: cat.name,
+          categoryType: cat.categoryType,
+          amount: cat.amount,
+          percentage: cat.percentage,
+          color: cat.color,
+          amountStr: String(cat.amount)
+        }))
+      });
+      setActiveCategory(0);
+      toast.success("Last month's budget copied. Review it, then save.");
+    } catch (err) {
+      // The API client shows the reason, for example when last month has no budget.
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleOverlayClick = (e) => {

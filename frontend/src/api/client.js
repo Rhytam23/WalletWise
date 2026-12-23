@@ -105,6 +105,8 @@ api.interceptors.response.use(
 
       try {
         await refreshClient.post('/auth/refresh', {});
+        // Release the requests that were waiting for this refresh.
+        processQueue(null);
         return api(originalRequest);
       } catch (err) {
         processQueue(err);

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import { Pie, Bar, Line } from 'react-chartjs-2';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { FaDownload } from 'react-icons/fa';
@@ -464,7 +465,7 @@ const Reports = () => {
 
   const handleExportCSV = () => {
     if (!reportData.transactions || reportData.transactions.length === 0) {
-      alert('No transactions to export for this month.');
+      toast.error('No transactions to export for this month.');
       return;
     }
 

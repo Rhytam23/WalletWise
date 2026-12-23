@@ -48,6 +48,22 @@ describe('API Client Interceptor', () => {
         expect(mockRefresh.history.post[0].url).toBe('/auth/refresh');
     });
 
+    test('completes every request that was waiting for the same refresh', async () => {
+        mockApi.onGet('/first').replyOnce(401);
+        mockApi.onGet('/second').replyOnce(401);
+        mockApi.onGet('/first').reply(200, { data: 'first' });
+        mockApi.onGet('/second').reply(200, { data: 'second' });
+        mockRefresh.onPost('/auth/refresh').reply(
+            () => new Promise((resolve) => setTimeout(() => resolve([200]), 50))
+        );
+
+        const [first, second] = await Promise.all([api.get('/first'), api.get('/second')]);
+
+        expect(first.data).toEqual({ data: 'first' });
+        expect(second.data).toEqual({ data: 'second' });
+        expect(mockRefresh.history.post).toHaveLength(1);
+    });
+
     test('rejects request on 401 and failed refresh', async () => {
         // 1. Initial request fails with 401
         mockApi.onGet('/protected').replyOnce(401);

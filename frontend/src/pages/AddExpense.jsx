@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Tesseract from 'tesseract.js';
 import { Scan, Loader2, Lock, Unlock } from 'lucide-react';
+import { toast } from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { getCurrencySymbol } from '../utils/currency';
 import { useVault } from '../context/VaultContext';
@@ -121,7 +122,7 @@ const AddExpense = ({ isOpen, onClose, onSuccess, transactionToEdit }) => {
     e.preventDefault();
 
     if (!formData.amount || isNaN(formData.amount) || Number(formData.amount) <= 0) {
-      alert('Please enter a valid amount');
+      toast.error('Please enter a valid amount');
       return;
     }
 
@@ -150,7 +151,7 @@ const AddExpense = ({ isOpen, onClose, onSuccess, transactionToEdit }) => {
         await finalizeSubmit(transactionData);
       } catch (err) {
         console.error("Encryption failed:", err);
-        alert("Encryption failed.");
+        toast.error('Your note could not be encrypted, so nothing was saved.');
         setLoading(false);
       }
     } else {
@@ -184,7 +185,7 @@ const AddExpense = ({ isOpen, onClose, onSuccess, transactionToEdit }) => {
       parseReceiptText(text);
     } catch (error) {
       console.error("OCR Error:", error);
-      alert("Failed to scan receipt. Please try again.");
+      toast.error('Failed to scan the receipt. Please try again.');
     } finally {
       setIsScanning(false);
       setScanProgress(0);
