@@ -286,7 +286,9 @@ const copyPreviousBudget = async (req, res) => {
 
 
         const currentDate = new Date();
-        const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1)
+        // Months are stored in UTC, so step back in UTC too. Local time gives the
+        // wrong month on servers ahead of UTC.
+        const previousMonth = new Date(Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth() - 1, 1))
             .toISOString().slice(0, 7);
 
         const previousBudget = await Budget.findOne({
@@ -324,6 +326,7 @@ const copyPreviousBudget = async (req, res) => {
             totalBudget: previousBudget.totalBudget,
             categories: previousBudget.categories.map(cat => ({
                 name: cat.name,
+                categoryType: cat.categoryType,
                 amount: cat.amount,
                 percentage: cat.percentage,
                 color: cat.color

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import useDebounce from '../hooks/useDebounce';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
 import api from '../api/client';
 import { FaFilter, FaSearch } from 'react-icons/fa';
 import Pagination from '../components/Pagination';
@@ -213,7 +214,7 @@ const Transactions = () => {
 
   const handleExport = (format) => {
     if (transactions.length === 0) {
-      alert('No transactions to export.');
+      toast.error('No transactions to export.');
       return;
     }
 
@@ -233,12 +234,12 @@ const Transactions = () => {
     try {
       const response = await api.post(`/api/transactions/${id}/skip`);
       if (response.data?.success) {
-        alert('Next occurrence skipped successfully!');
+        toast.success('Next occurrence skipped.');
         fetchTransactions();
       }
     } catch (err) {
       console.error('Failed to skip transaction:', err);
-      alert(err.response?.data?.message || 'Failed to skip transaction. Please try again.');
+      // The API client already shows an error toast.
     }
   };
 

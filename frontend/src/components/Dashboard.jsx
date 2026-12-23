@@ -350,7 +350,7 @@ const Dashboard = () => {
       }
     } catch (err) {
       console.error("❌ Failed to add expense:", err);
-      alert("Failed to add expense. Please try again.");
+      // The API client already shows an error toast.
     }
   };
 
@@ -382,7 +382,7 @@ const Dashboard = () => {
       }
     } catch (err) {
       console.error("❌ Failed to add income:", err);
-      alert("Failed to add income. Please try again.");
+      // The API client already shows an error toast.
     }
   };
 

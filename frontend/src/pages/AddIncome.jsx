@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { getCurrencySymbol } from '../utils/currency';
 import { useVault } from '../context/VaultContext';
@@ -48,7 +49,7 @@ const AddIncome = ({ isOpen, onClose, onSuccess }) => {
     e.preventDefault();
 
     if (!formData.amount || isNaN(formData.amount) || Number(formData.amount) <= 0) {
-      alert('Please enter a valid amount');
+      toast.error('Please enter a valid amount');
       return;
     }
 
@@ -76,7 +77,7 @@ const AddIncome = ({ isOpen, onClose, onSuccess }) => {
         finalizeSubmit(transactionData);
       } catch (err) {
         setLoading(false);
-        alert("Encryption failed.");
+        toast.error('Your note could not be encrypted, so nothing was saved.');
       }
     } else {
       transactionData.isEncrypted = false;

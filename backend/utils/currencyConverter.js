@@ -30,8 +30,8 @@ const fetchExchangeRates = async () => {
 // Initialize rates (lazy loading is also implemented)
 fetchExchangeRates();
 
-// Set interval to update rates every 12 hours
-setInterval(fetchExchangeRates, 12 * 60 * 60 * 1000);
+// Update rates every 12 hours. unref() lets tests and scripts exit; a listening server stays up.
+setInterval(fetchExchangeRates, 12 * 60 * 60 * 1000).unref();
 
 const getRate = async (targetCurrency) => {
     // Check if rates need refresh
